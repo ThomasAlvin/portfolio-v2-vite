@@ -85,14 +85,36 @@ const professionalExperienceArray = [
       { rate: "8.0/10.0", title: "CSS" },
       { rate: "9.0/10.0", title: "MySQL" },
       { rate: "9.0/10.0", title: "React" },
-      { rate: "8.5/10.0", title: "Vite" },
       { rate: "9.1/10.0", title: "Chakra UI" },
       { rate: "8.5/10.0", title: "Bootstrap" },
       { rate: "8.5/10.0", title: "PHP" },
       { rate: "9.0/10.0", title: "Laravel" },
       { rate: "6.0/10.0", title: "Firebase" },
-      { rate: "6.0/10.0", title: "Figma" },
-      { rate: "5.0/10.0", title: "Canva" },
+    ],
+  },
+  {
+    workPlace: "Operva AI",
+    jobTitle: "Frontend Developer 2026 - Present",
+    description: [
+      {
+        type: "default",
+        text: "Developed and maintained responsive web application interfaces using ",
+      },
+      {
+        type: "bold",
+        text: "Next.js, React, and TypeScript ",
+      },
+      {
+        type: "default",
+        text: "implementing reusable UI components and frontend features to improve code maintainability and consistency. Integrated RESTful APIs to retrieve, process, and display backend data while handling form validation, application state management, and resolving frontend bugs to ensure application stability and functionality. ",
+      },
+    ],
+    techStacks: [
+      { rate: "8.5/10.0", title: "Next.js" },
+      { rate: "8.0/10.0", title: "Typescript" },
+      { rate: "9.0/10.0", title: "React" },
+      { rate: "9.1/10.0", title: "Chakra UI" },
+      { rate: "9.0/10.0", title: "Tailwind CSS" },
     ],
   },
 ];

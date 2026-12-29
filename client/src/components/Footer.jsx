@@ -48,7 +48,12 @@ export default function Footer({ onActive }) {
                   <Flex fontSize={"24px"}>
                     <IoIosMail />
                   </Flex>
-                  <Flex>thomasalvinyeo@gmail.com</Flex>
+                  <Link
+                    href={"mailto:thomasalvinyeo@gmail.com"}
+                    target="_blank"
+                  >
+                    thomasalvinyeo@gmail.com
+                  </Link>
                 </Flex>
                 <Flex alignItems={"center"} gap={"10px"}>
                   <Flex fontSize={"24px"}>
@@ -112,7 +117,7 @@ export default function Footer({ onActive }) {
                 <Flex>
                   <FaRegCopyright />
                 </Flex>
-                <Flex>Copyright 2024.&nbsp;</Flex>
+                <Flex>Copyright {new Date().getFullYear()}.&nbsp;</Flex>
               </Flex>
               <Flex>Made by Thomas Alvin Yeo</Flex>
             </Flex>

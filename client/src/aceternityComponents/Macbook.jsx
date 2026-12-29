@@ -54,7 +54,11 @@ export const MacbookScroll = ({ src, showGradient, title, badge }) => {
     [0, 0.1],
     [0.6, isMobile ? 1.2 : 1.5],
   );
-  const translate = useTransform(scrollYProgress, [0, 0.5], [0, 400]);
+  const translate = useTransform(
+    scrollYProgress,
+    isMobile ? [0, 0.5] : [0, 0.7],
+    [0, 400],
+  );
   const rotate = useTransform(scrollYProgress, [0.08, 0.1, 0.4], [-28, -28, 0]);
   const textTransform = useTransform(scrollYProgress, [0, 0.3], [20, 20]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);

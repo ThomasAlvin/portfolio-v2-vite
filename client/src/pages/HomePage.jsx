@@ -10,6 +10,8 @@ import {
   Image,
   Link as ChakraLink,
   Spinner,
+  Input,
+  Textarea,
 } from "@chakra-ui/react";
 import MainLayout from "../Layouts/MainLayout";
 import FotoDiri from "../assets/images/Foto-diri-cropped3.webp";
@@ -46,18 +48,14 @@ import {
   FaReact,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-
 import { GrMysql } from "react-icons/gr";
-import { IoLogoGameControllerB, IoMdDownload } from "react-icons/io";
+import { IoIosMail, IoLogoGameControllerB, IoMdDownload } from "react-icons/io";
 import { IoBriefcaseSharp, IoLogoJavascript } from "react-icons/io5";
 import { MdSettings } from "react-icons/md";
 import { RiPhpFill, RiTailwindCssFill } from "react-icons/ri";
 import { SiChakraui } from "react-icons/si";
 import { TbBulb } from "react-icons/tb";
 import ScrollReveal from "scrollreveal";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import { CardStack } from "../aceternityComponents/CardStack";
 import ContainerTextFlip from "../aceternityComponents/ContainerTextFlip";
 import { MacbookScroll } from "../aceternityComponents/Macbook";
@@ -72,7 +70,7 @@ import educationArray from "../const/educationArray";
 import professionalExperienceArray from "../const/professionalExperienceArray";
 import renderTextSegments from "../utils/renderTextSegments";
 import { StickyScroll } from "@/components/ui/StickyScroll";
-import { getSkillIcon } from "../utils/getSkillIcon";
+import roleAndSkillsArray from "../const/roleAndSkillsArray";
 const MotionFlex = motion(Flex);
 export default function HomePage() {
   const [activeSection, setActiveSection] = useState("home");
@@ -211,6 +209,7 @@ export default function HomePage() {
         <CurrentProjectSection onActive={setActiveSection} id={"projects"} />
         {/* 6th Section */}
         <MyProjectsSection onActive={setActiveSection} id={"projects"} />
+        <ContactMeSection onActive={setActiveSection} id={"contact"} />
       </Flex>
       <HomeSectionNavigator />
     </MainLayout>
@@ -277,7 +276,7 @@ const HomeSection = memo(({ id, onActive }) => {
         color={"white"}
         maxW={"1200px"}
         w={"100%"}
-        pt={"100px"}
+        pt={"60px"}
         justify={"center"}
       >
         <Flex
@@ -331,10 +330,16 @@ const HomeSection = memo(({ id, onActive }) => {
               />
             </Flex>
             <Flex className="reveal2" pt={"20px"}>
-              Hello! I'm Thomas Alvin Yeo, a creative Fullstack Developer based
-              in Batam City, Indonesia. With a passion for building seamless
-              digital experiences, I specialize in crafting modern,
-              high-performance web applications using React and Laravel.
+              Full-Stack Developer with 3 years of experience in building and
+              maintaining web applications using React, Laravel, and MySQL.
+              Experienced in developing responsive user interfaces, RESTful
+              APIs, workflow management systems, and role-based access control.
+              Skilled in frontend development, backend integration, database
+              management, and application debugging. Able to work independently,
+              troubleshoot technical challenges, and translate business
+              requirements into functional software solutions. Continuously
+              seeking opportunities to expand technical knowledge and contribute
+              to impactful software projects.
             </Flex>
             <Flex
               gap={{ base: "20px", md: "0px" }}
@@ -347,7 +352,7 @@ const HomeSection = memo(({ id, onActive }) => {
                 gap={"10px"}
                 alignItems={"center"}
               >
-                <a href="/Thomas-Alvin-Yeo-CV.pdf">
+                <a href="/Thomas Alvin Yeo-CV.pdf" download>
                   <Button
                     className="animated-fillColor-dark"
                     h={"auto"}
@@ -446,11 +451,9 @@ const AboutSection = memo(({ id, onActive }) => {
   const controls = useAnimation();
   const section2Ref = useRef(null);
   const isInViewInitial = useInView(section2Ref, { amount: 0.5 }); // run only once
-  console.log("aboutSection");
 
   useEffect(() => {
     if (isInViewInitial) {
-      console.log("its in view??");
       controls.start("visible");
     }
   }, [isInViewInitial, controls]);
@@ -612,18 +615,18 @@ const AboutSection = memo(({ id, onActive }) => {
               gap={"20px"}
             >
               <Flex>
-                I am a passionate Fullstack Web Developer, with 1 year of
-                experience in creating custom websites and building scalable web
-                applications. Proficient in React and Laravel, i am also
-                committed to staying up-to-date when it comes to technologies
-                and trends in the programming industry. i approach each project
-                with enthusiasm, creativity, and a focus on delivering
-                high-quality end product.
+                I'm passionate about learning, exploring new ideas, and finding
+                creative ways to solve problems. I enjoy keeping up with
+                developments in the tech industry, experimenting with new
+                technologies, and continuously improving the way I approach
+                challenges. I believe there's always something new to learn, and
+                I see every project as an opportunity to grow both personally
+                and professionally.
               </Flex>
               <Flex>
-                Beyond coding, I love playing badminton to stay active and enjoy
-                unwinding with video games, which fuel my creativity and
-                problem-solving skills.
+                Beyond coding, I enjoy playing badminton to stay active and
+                unwinding with video games. Both give me a chance to recharge
+                and explore interests outside of development.
               </Flex>
             </Flex>
             <Flex
@@ -658,7 +661,6 @@ const SkillSection = memo(({ id, onActive }) => {
       onActive(id);
     }
   }, [isInView, id, onActive]);
-  console.log("skillSection");
   return (
     <Flex
       ref={ref}
@@ -698,161 +700,61 @@ const SkillSection = memo(({ id, onActive }) => {
             I am a&nbsp;
           </Heading>
           <ContainerTextFlip
-            words={[
-              "Frontend Developer",
-              "Backend Developer",
-              "Novice UI/UX Designer",
-            ]}
+            words={roleAndSkillsArray.map((roleAndSkill) => roleAndSkill.label)}
           />
         </Flex>
         <Grid
           templateColumns={{
             base: "repeat(1,1fr)",
-            sm: "repeat(auto-fit,minmax(350px,1fr))",
+            sm: "repeat(2,1fr)",
           }}
           rowGap={"40px"}
           columnGap={"20px"}
         >
-          <GridItem w={"100%"} display={"flex"} justifyContent={"center"}>
-            <Flex
-              w={{ base: "auto", md: "100%" }}
-              maxW={{ base: "450px", sm: "auto" }}
-              className="reveal2"
-              flexDir={"column"}
-              gap={"20px"}
-            >
+          {roleAndSkillsArray.map((roleAndSkill) => (
+            <GridItem w={"100%"} display={"flex"} justifyContent={"center"}>
               <Flex
-                bg={"white"}
+                w={{ base: "auto", md: "100%" }}
+                maxW={{ base: "600px", sm: "auto" }}
+                className="reveal2"
                 flexDir={"column"}
-                gap={"10px"}
-                border={"2px solid #bababa"}
-                p={"10px"}
+                gap={"20px"}
               >
-                <Flex fontSize={"48px"} color={"#01d1f7"}>
-                  <FaReact />
-                </Flex>
-                <Heading fontSize={"20px"}>Frontend Developer</Heading>
-                <Flex gap={"10px"}>
-                  <Flex
-                    alignItems={"center"}
-                    color={"#848484"}
-                    flexDir={"column"}
-                    gap={"5px"}
-                  >
-                    <Flex>{"<h3>"}</Flex>
-                    <Flex w={"1px"} h={"100%"} bg={"#bababa"}></Flex>
-                    <Flex>{"</h3>"}</Flex>
+                <Flex
+                  bg={"white"}
+                  flexDir={"column"}
+                  gap={"10px"}
+                  border={"2px solid #bababa"}
+                  p={"10px"}
+                >
+                  <Flex fontSize={"48px"} color={roleAndSkill.iconColor}>
+                    {roleAndSkill.icon}
                   </Flex>
-                  <Flex py={"24px"}>
-                    Frontend Developer with a strong foundation in React,
-                    Tailwind and other frontend libraries, focused on building
-                    responsive, dynamic, and accessible web applications.
-                  </Flex>
-                </Flex>
-              </Flex>
-              <Flex flexWrap={"wrap"} gap={"10px"}>
-                <TechStackTags label={"9.0/10.0"}>Javascript</TechStackTags>
-                <TechStackTags label={"8.6/10.0"}>HTML</TechStackTags>
-                <TechStackTags label={"8.0/10.0"}>CSS</TechStackTags>
-                <TechStackTags label={"9.0/10.0"}>React</TechStackTags>
-                <TechStackTags label={"8.5/10.0"}>Vite</TechStackTags>
-                <TechStackTags label={"9.1/10.0"}>Chakra UI</TechStackTags>
-                <TechStackTags label={"7.6/10.0"}>Tailwind</TechStackTags>
-                <TechStackTags label={"7.0/10.0"}>Daisy UI</TechStackTags>
-                <TechStackTags label={"8.5/10.0"}>Bootstrap</TechStackTags>
-              </Flex>
-            </Flex>
-          </GridItem>
-          <GridItem w={"100%"} display={"flex"} justifyContent={"center"}>
-            <Flex
-              w={{ base: "auto", md: "100%" }}
-              maxW={{ base: "450px", sm: "auto" }}
-              className="reveal2"
-              flexDir={"column"}
-              gap={"20px"}
-            >
-              <Flex
-                bg={"white"}
-                border={"2px solid #bababa"}
-                p={"10px"}
-                flexDir={"column"}
-                gap={"10px"}
-              >
-                <Flex fontSize={"48px"} color={"#f72a1c"}>
-                  <FaLaravel />
-                </Flex>
-                <Heading fontSize={"20px"}>Backend Developer</Heading>
-                <Flex gap={"10px"}>
-                  <Flex
-                    alignItems={"center"}
-                    color={"#848484"}
-                    flexDir={"column"}
-                    gap={"5px"}
-                  >
-                    <Flex>{"<h3>"}</Flex>
-                    <Flex w={"1px"} h={"100%"} bg={"#bababa"}></Flex>
-                    <Flex>{"</h3>"}</Flex>
-                  </Flex>
-                  <Flex py={"24px"}>
-                    Backend Developer skilled in PHP, Laravel, MySQL, and etc. I
-                    build scalable and secure APIs, optimize databases, and
-                    develop high-performance server-side applications.
+                  <Heading fontSize={"20px"}>{roleAndSkill.label}</Heading>
+                  <Flex gap={"10px"}>
+                    <Flex
+                      alignItems={"center"}
+                      color={"#848484"}
+                      flexDir={"column"}
+                      gap={"5px"}
+                    >
+                      <Flex>{"<h3>"}</Flex>
+                      <Flex w={"1px"} h={"100%"} bg={"#bababa"}></Flex>
+                      <Flex>{"</h3>"}</Flex>
+                    </Flex>
+                    <Flex py={"24px"}>{roleAndSkill.description}</Flex>
                   </Flex>
                 </Flex>
-              </Flex>
-              <Flex flexWrap={"wrap"} gap={"10px"}>
-                <TechStackTags label={"8.5/10.0"}>PHP</TechStackTags>
-                <TechStackTags label={"9.0/10.0"}>Laravel</TechStackTags>
-                <TechStackTags label={"9.0/10.0"}>MySQL</TechStackTags>
-                <TechStackTags label={"8.2/10.0"}>Node.js</TechStackTags>
-                <TechStackTags label={"7.8/10.0"}>Express.js</TechStackTags>
-                <TechStackTags label={"6.0/10.0"}>Firebase</TechStackTags>
-              </Flex>
-            </Flex>
-          </GridItem>
-          <GridItem w={"100%"} display={"flex"} justifyContent={"center"}>
-            <Flex
-              w={{ base: "auto", md: "100%" }}
-              maxW={{ base: "450px", sm: "auto" }}
-              className="reveal2"
-              flexDir={"column"}
-              gap={"20px"}
-            >
-              <Flex
-                bg={"white"}
-                border={"2px solid #bababa"}
-                p={"10px"}
-                flexDir={"column"}
-                gap={"10px"}
-              >
-                <Flex fontSize={"48px"} color={"#848484"}>
-                  <FaLaptop />
-                </Flex>
-                <Heading fontSize={"20px"}>Novice UI/UX Designer</Heading>
-                <Flex gap={"10px"}>
-                  <Flex
-                    alignItems={"center"}
-                    color={"#848484"}
-                    flexDir={"column"}
-                    gap={"5px"}
-                  >
-                    <Flex>{"<h3>"}</Flex>
-                    <Flex w={"1px"} h={"100%"} bg={"#bababa"}></Flex>
-                    <Flex>{"</h3>"}</Flex>
-                  </Flex>
-                  <Flex py={"24px"}>
-                    Novice UI/UX Designer passionate about creating intuitive
-                    and appealing experiences. I focus on user-centered design,
-                    accessibility, and enhance usability and engagement.
-                  </Flex>
+                <Flex flexWrap={"wrap"} gap={"10px"}>
+                  {roleAndSkill.techStacks.map((techStack) => (
+                    <TechStackTags label={techStack.rating}>
+                      {techStack.label}
+                    </TechStackTags>
+                  ))}
                 </Flex>
               </Flex>
-              <Flex flexWrap={"wrap"} gap={"10px"}>
-                <TechStackTags label={"6.0/10.0"}>Figma</TechStackTags>
-                <TechStackTags label={"5.0/10.0"}>Canva</TechStackTags>
-              </Flex>
-            </Flex>
-          </GridItem>
+            </GridItem>
+          ))}
         </Grid>
         <Flex zIndex={1} flexDir={{ base: "column", md: "row" }} gap={"50px"}>
           <Flex w={{ base: "100%", md: "50%" }} flexDir={"column"} gap={"20px"}>
@@ -876,38 +778,40 @@ const SkillSection = memo(({ id, onActive }) => {
                   h={"100%"}
                 ></Flex>
               </Flex>
-              {professionalExperienceArray.map((exp) => (
-                <Flex flexDir={"column"} gap={"20px"}>
-                  <Flex
-                    p={"10px"}
-                    bg={"white"}
-                    boxShadow={"0px 0px 3px rgba(50,50,93,0.5)"}
-                    flexDir={"column"}
-                    gap={"0px"}
-                  >
-                    <Flex fontSize={"16px"} fontWeight={700}>
-                      {exp.workPlace}
-                    </Flex>
-                    <Flex color={"#dc143c"} fontWeight={700}>
-                      {exp.jobTitle}
-                    </Flex>
+              <Flex flexDir={"column"} gap={"30px"}>
+                {professionalExperienceArray.map((exp) => (
+                  <Flex flexDir={"column"} gap={"20px"}>
                     <Flex
-                      color={"#848484"}
-                      whiteSpace="normal"
-                      flexWrap={"wrap"}
+                      p={"10px"}
+                      bg={"white"}
+                      boxShadow={"0px 0px 3px rgba(50,50,93,0.5)"}
+                      flexDir={"column"}
+                      gap={"0px"}
                     >
-                      <span>{renderTextSegments(exp.description)}</span>
+                      <Flex fontSize={"16px"} fontWeight={700}>
+                        {exp.workPlace}
+                      </Flex>
+                      <Flex color={"#dc143c"} fontWeight={700}>
+                        {exp.jobTitle}
+                      </Flex>
+                      <Flex
+                        color={"#848484"}
+                        whiteSpace="normal"
+                        flexWrap={"wrap"}
+                      >
+                        <span>{renderTextSegments(exp.description)}</span>
+                      </Flex>
+                    </Flex>
+                    <Flex flexWrap={"wrap"} gap={"10px"}>
+                      {exp.techStacks.map((tech) => (
+                        <TechStackTags label={tech.rate}>
+                          {tech.title}
+                        </TechStackTags>
+                      ))}
                     </Flex>
                   </Flex>
-                  <Flex flexWrap={"wrap"} gap={"10px"}>
-                    {exp.techStacks.map((tech) => (
-                      <TechStackTags label={tech.rate}>
-                        {tech.title}
-                      </TechStackTags>
-                    ))}
-                  </Flex>
-                </Flex>
-              ))}
+                ))}
+              </Flex>
             </Flex>
           </Flex>
           <Flex w={{ base: "100%", md: "50%" }} flexDir={"column"} gap={"20px"}>
@@ -932,38 +836,40 @@ const SkillSection = memo(({ id, onActive }) => {
                 ></Flex>
               </Flex>
 
-              {educationArray.map((exp) => (
-                <Flex flexDir={"column"} gap={"20px"}>
-                  <Flex
-                    p={"10px"}
-                    bg={"white"}
-                    boxShadow={"0px 0px 3px rgba(50,50,93,0.5)"}
-                    flexDir={"column"}
-                    gap={"0px"}
-                  >
-                    <Flex fontSize={"16px"} fontWeight={700}>
-                      {exp.workPlace}
-                    </Flex>
-                    <Flex color={"#dc143c"} fontWeight={700}>
-                      {exp.jobTitle}
-                    </Flex>
+              <Flex flexDir={"column"} gap={"30px"}>
+                {educationArray.map((exp) => (
+                  <Flex flexDir={"column"} gap={"20px"}>
                     <Flex
-                      color={"#848484"}
-                      whiteSpace="normal"
-                      flexWrap={"wrap"}
+                      p={"10px"}
+                      bg={"white"}
+                      boxShadow={"0px 0px 3px rgba(50,50,93,0.5)"}
+                      flexDir={"column"}
+                      gap={"0px"}
                     >
-                      <span>{renderTextSegments(exp.description)}</span>
+                      <Flex fontSize={"16px"} fontWeight={700}>
+                        {exp.workPlace}
+                      </Flex>
+                      <Flex color={"#dc143c"} fontWeight={700}>
+                        {exp.jobTitle}
+                      </Flex>
+                      <Flex
+                        color={"#848484"}
+                        whiteSpace="normal"
+                        flexWrap={"wrap"}
+                      >
+                        <span>{renderTextSegments(exp.description)}</span>
+                      </Flex>
+                    </Flex>
+                    <Flex flexWrap={"wrap"} gap={"10px"}>
+                      {exp.techStacks.map((tech) => (
+                        <TechStackTags label={tech.rate}>
+                          {tech.title}
+                        </TechStackTags>
+                      ))}
                     </Flex>
                   </Flex>
-                  <Flex flexWrap={"wrap"} gap={"10px"}>
-                    {exp.techStacks.map((tech) => (
-                      <TechStackTags label={tech.rate}>
-                        {tech.title}
-                      </TechStackTags>
-                    ))}
-                  </Flex>
-                </Flex>
-              ))}
+                ))}
+              </Flex>
             </Flex>
           </Flex>
         </Flex>
@@ -1190,54 +1096,6 @@ const CurrentProjectSection = memo(({ id, onActive }) => {
   );
 });
 const MyProjectsSection = memo(({ id, onActive }) => {
-  const content = [
-    {
-      title: "Collaborative Editing",
-      description:
-        "Work together in real time with your team, clients, and stakeholders. Collaborate on documents, share ideas, and make decisions quickly. With our platform, you can streamline your workflow and increase productivity.",
-      content: (
-        <div className="flex h-full w-full items-center justify-center bg-[linear-gradient(to_bottom_right,var(--cyan-500),var(--emerald-500))] text-white">
-          Collaborative Editing
-        </div>
-      ),
-    },
-    {
-      title: "Real time changes",
-      description:
-        "See changes as they happen. With our platform, you can track every modification in real time. No more confusion about the latest version of your project. Say goodbye to the chaos of version control and embrace the simplicity of real-time updates.",
-      content: (
-        <div className="flex h-full w-full items-center justify-center text-white">
-          <img
-            src="/linear.webp"
-            width={300}
-            height={300}
-            className="h-full w-full object-cover"
-            alt="linear board demo"
-          />
-        </div>
-      ),
-    },
-    {
-      title: "Version control",
-      description:
-        "Experience real-time updates and never stress about version control again. Our platform ensures that you're always working on the most recent version of your project, eliminating the need for constant manual updates. Stay in the loop, keep your team aligned, and maintain the flow of your work without any interruptions.",
-      content: (
-        <div className="flex h-full w-full items-center justify-center bg-[linear-gradient(to_bottom_right,var(--orange-500),var(--yellow-500))] text-white">
-          Version control
-        </div>
-      ),
-    },
-    {
-      title: "Running out of content",
-      description:
-        "Experience real-time updates and never stress about version control again. Our platform ensures that you're always working on the most recent version of your project, eliminating the need for constant manual updates. Stay in the loop, keep your team aligned, and maintain the flow of your work without any interruptions.",
-      content: (
-        <div className="flex h-full w-full items-center justify-center bg-[linear-gradient(to_bottom_right,var(--cyan-500),var(--emerald-500))] text-white">
-          Running out of content
-        </div>
-      ),
-    },
-  ];
   const myProjects = [
     {
       id: 1,
@@ -1284,7 +1142,7 @@ const MyProjectsSection = memo(({ id, onActive }) => {
     },
     {
       id: 2,
-      title: "E-Commerce Admin Panel",
+      title: "E-Commerce with Stripe",
       projectType: "Group",
       techStacks: [
         "React",
@@ -1324,7 +1182,7 @@ const MyProjectsSection = memo(({ id, onActive }) => {
     },
     {
       id: 3,
-      title: "E-Commerce with Stripe",
+      title: "E-Commerce Admin Panel",
       projectType: "Group",
       techStacks: [
         "React",
@@ -1461,5 +1319,211 @@ const MyProjectsSection = memo(({ id, onActive }) => {
         </Flex>
       </Flex>
     </>
+  );
+});
+const ContactMeSection = memo(({ id, onActive }) => {
+  const socialMediaIcons = [
+    {
+      label: "LinkedIn",
+      icon: FaLinkedin,
+      link: "https://www.linkedin.com/in/thomas-alvin-yeo-4b1189251/",
+    },
+    {
+      label: "Github",
+      icon: FaGithub,
+      link: "https://github.com/ThomasAlvin",
+    },
+    {
+      label: "Email",
+      icon: IoIosMail,
+      link: "mailto:thomasalvinyeo@gmail.com",
+    },
+  ];
+  const ref = useRef(null);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams(formData).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to submit form");
+      }
+
+      alert("Message sent successfully!");
+      form.reset();
+    } catch (error) {
+      console.error(error);
+      alert("Failed to send your message. Please try again.");
+    }
+  };
+  const isInView = useInView(ref, { amount: 0.2 });
+  useEffect(() => {
+    if (isInView) {
+      onActive(id);
+    }
+  }, [isInView, id, onActive]);
+  return (
+    <Box ref={ref} id={id} w={"100%"} className="cta-section">
+      <Box className="dot-pattern left" />
+      <Box className="dot-pattern right" />
+      <Box className="cta-plus left">+</Box>
+      <Box className="cta-plus right">+</Box>
+      <Flex
+        py={{ base: "40px", md: "80px" }}
+        gap={{ base: "20px", md: "30px" }}
+        flexDir={"column"}
+        w={"100%"}
+        justifyContent={"center"}
+        alignItems={"center"}
+        color={"white"}
+      >
+        <Flex
+          borderRadius={"50px"}
+          px={"24px"}
+          py={"8px"}
+          bg={"#dc143c"}
+          fontWeight={700}
+          fontSize={{ base: "14px", md: "18px" }}
+        >
+          LETS'S WORK TOGETHER
+        </Flex>
+        <Flex flexDir={"column"} alignItems={"center"}>
+          <Flex fontWeight={700} fontSize={{ base: "32px", md: "56px" }}>
+            Have a project in mind?
+          </Flex>
+          <Flex fontSize={{ base: "20px", md: "40px" }}>
+            Let's bring your ideas to life.
+          </Flex>
+        </Flex>
+        <Flex
+          fontSize={{ base: "12px", md: "16px" }}
+          color={"#ededed"}
+          textAlign={"center"}
+        >
+          Wether you're looking to build a new website. improve an existing
+          application, or need a developer for your next project, i'd love to
+          hear from you.
+        </Flex>
+        <Flex
+          as="form"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          onSubmit={handleSubmit}
+          flexDir="column"
+          w={{ base: "100%", md: "800px" }}
+          maxW="100%"
+          borderRadius="10px"
+          bg="#19191f"
+          p="24px"
+          gap="30px"
+          zIndex={1}
+        >
+          <input type="hidden" name="form-name" value="contact" />
+
+          <Flex gap="30px">
+            <Flex flexDir="column" flex={1}>
+              <Flex>Full Name</Flex>
+              <Input
+                name="fullName"
+                placeholder="John Doe"
+                type="text"
+                required
+                variant="filled"
+                bg="#25252d"
+                _hover={{ bg: "#30303b" }}
+                _focus={{ bg: "#25252d", border: "1px solid #848484" }}
+              />
+            </Flex>
+
+            <Flex flexDir="column" flex={1}>
+              <Flex>Email</Flex>
+              <Input
+                name="email"
+                type="email"
+                placeholder="john@example.com"
+                required
+                variant="filled"
+                bg="#25252d"
+                _hover={{ bg: "#30303b" }}
+                _focus={{ bg: "#25252d", border: "1px solid #848484" }}
+              />
+            </Flex>
+          </Flex>
+
+          <Flex>
+            <Flex flexDir="column" flex={1}>
+              <Flex>Subject</Flex>
+              <Input
+                name="subject"
+                placeholder="Website Development Inquiry"
+                required
+                variant="filled"
+                bg="#25252d"
+                _hover={{ bg: "#30303b" }}
+                _focus={{ bg: "#25252d", border: "1px solid #848484" }}
+              />
+            </Flex>
+          </Flex>
+
+          <Flex>
+            <Flex flexDir="column" flex={1}>
+              <Flex>Message</Flex>
+              <Textarea
+                name="message"
+                h="160px"
+                resize="none"
+                placeholder="Tell me a little about your project..."
+                required
+                variant="filled"
+                bg="#25252d"
+                _hover={{ bg: "#30303b" }}
+                _focus={{ bg: "#25252d", border: "1px solid #848484" }}
+              />
+            </Flex>
+          </Flex>
+
+          <Flex mt="10px" gap="10px" flexDir="column">
+            <Button type="submit">
+              <Flex alignItems="center" gap="10px">
+                <Box fontSize="20px">
+                  <IoIosMail />
+                </Box>
+                Send Message
+              </Flex>
+            </Button>
+
+            <Flex color="#848484" fontSize="14px" justify="center">
+              I'll usually respond within 1–2 business days.
+            </Flex>
+          </Flex>
+        </Flex>
+
+        <Flex w={"500px"} alignItems={"center"} gap={"20px"} color={"#848484"}>
+          <Flex h={"1px"} flex={1} bg={"#848484"}></Flex>
+          Or find me on
+          <Flex h={"1px"} flex={1} bg={"#848484"}></Flex>
+        </Flex>
+        <Flex>
+          <Flex gap={"32px"} fontSize={"28px"}>
+            {socialMediaIcons.map((val) => (
+              <ChakraLink href={val.link} target="_blank">
+                <LiftedIcon label={val.label} icon={val.icon} />
+              </ChakraLink>
+            ))}
+          </Flex>
+        </Flex>
+      </Flex>
+    </Box>
   );
 });
