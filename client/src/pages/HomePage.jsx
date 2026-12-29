@@ -12,6 +12,7 @@ import {
   Spinner,
   Input,
   Textarea,
+  useToast,
 } from "@chakra-ui/react";
 import MainLayout from "../Layouts/MainLayout";
 import FotoDiri from "../assets/images/Foto-diri-cropped3.webp";
@@ -1322,6 +1323,8 @@ const MyProjectsSection = memo(({ id, onActive }) => {
   );
 });
 const ContactMeSection = memo(({ id, onActive }) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const toast = useToast();
   const socialMediaIcons = [
     {
       label: "LinkedIn",
@@ -1346,6 +1349,8 @@ const ContactMeSection = memo(({ id, onActive }) => {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
+    setIsSubmitting(true);
+
     try {
       const response = await fetch("/", {
         method: "POST",
@@ -1359,11 +1364,29 @@ const ContactMeSection = memo(({ id, onActive }) => {
         throw new Error("Failed to submit form");
       }
 
-      alert("Message sent successfully!");
+      toast({
+        title: "Message sent successfully!",
+        description: "Thank you for reaching out. I'll get back to you soon.",
+        status: "success",
+        duration: 5000,
+        isClosable: true,
+        position: "top-right",
+      });
+
       form.reset();
     } catch (error) {
       console.error(error);
-      alert("Failed to send your message. Please try again.");
+
+      toast({
+        title: "Failed to send message",
+        description: "Something went wrong. Please try again.",
+        status: "error",
+        duration: 5000,
+        isClosable: true,
+        position: "top-right",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
   const isInView = useInView(ref, { amount: 0.2 });
@@ -1494,7 +1517,12 @@ const ContactMeSection = memo(({ id, onActive }) => {
           </Flex>
 
           <Flex mt="10px" gap="10px" flexDir="column">
-            <Button type="submit">
+            <Button
+              type="submit"
+              isLoading={isSubmitting}
+              loadingText="Sending..."
+              isDisabled={isSubmitting}
+            >
               <Flex alignItems="center" gap="10px">
                 <Box fontSize="20px">
                   <IoIosMail />
